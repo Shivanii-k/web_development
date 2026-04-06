@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Delivery Tracking</title>
+</head>
+<body>
+
+<h2>🚚 Delivery Boy Tracking is working</h2>
+
+<script>
+let order_id = 1; 
+
+setInterval(()=>{
+navigator.geolocation.getCurrentPosition(pos=>{
+    let lat = pos.coords.latitude;
+    let lon = pos.coords.longitude;
+
+    fetch("update_location.php",{
+        method:"POST",
+        headers:{"Content-Type":"application/x-www-form-urlencoded"},
+        body:`order_id=${order_id}&lat=${lat}&lon=${lon}`
+    });
+});
+},5000);
+</script>
+
+</body>
+</html>
